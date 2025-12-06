@@ -1,0 +1,7 @@
+*
+!*/
+!*.*
+
+target/
+todos/
+*_context.md

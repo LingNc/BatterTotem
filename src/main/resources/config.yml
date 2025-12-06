@@ -1,0 +1,16 @@
+# BatterTotem Configuration
+# Author: lingnc
+
+enabled: true
+
+settings:
+  # 是否允许从背包内部（非快捷栏）触发
+  allow-inner-inventory: true
+  # 是否优先消耗快捷栏的图腾
+  priority-hotbar: true
+
+effects:
+  play-sound: true
+  play-particles: true
+  # 如果设为 false，将不给予原版的药水效果（适合PVP服调整平衡性）
+  apply-potion-effects: true
