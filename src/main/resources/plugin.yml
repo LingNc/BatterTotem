@@ -1,6 +1,6 @@
 name: BatterTotem
 main: com.lingnc.battertotem.BatterTotem
-version: 1.0.0
+version: 1.1.0
 author: lingnc
 api-version: "1.21"
 description: Allow Totem of Undying to trigger from any inventory slot.

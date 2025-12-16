@@ -2,6 +2,10 @@ package com.lingnc.battertotem;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.bukkit.Bukkit;
+import org.bukkit.NamespacedKey;
+import org.bukkit.advancement.Advancement;
+import org.bukkit.advancement.AdvancementProgress;
 import org.bukkit.EntityEffect;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -120,6 +124,8 @@ public class TotemListener implements Listener {
         if (plugin.shouldPlayParticles()) {
             player.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, player.getLocation().add(0, 1.0, 0), 50, 0.3, 0.7, 0.3, 0.1);
         }
+
+        grantTotemAdvancement(player);
     }
 
     private void removeHarmfulEffects(Player player) {
@@ -129,6 +135,26 @@ public class TotemListener implements Listener {
             if (category == Category.HARMFUL) {
                 player.removePotionEffect(type);
             }
+        }
+    }
+
+    /**
+     * 手动给予玩家原版 "超越生死" (Postmortal) 成就。
+     */
+    private void grantTotemAdvancement(Player player) {
+        NamespacedKey key = NamespacedKey.minecraft("adventure/totem_of_undying");
+        Advancement advancement = Bukkit.getAdvancement(key);
+        if (advancement == null) {
+            return;
+        }
+
+        AdvancementProgress progress = player.getAdvancementProgress(advancement);
+        if (progress.isDone()) {
+            return;
+        }
+
+        for (String criteria : progress.getRemainingCriteria()) {
+            progress.awardCriteria(criteria);
         }
     }
 }

@@ -1,5 +1,7 @@
 # BatterTotem
 
+English | [简体中文](README_zh.md)
+
 A Paper plugin that lets Totem of Undying trigger from anywhere in a player's inventory, not just hands.
 
 ## Building
@@ -7,7 +9,7 @@ A Paper plugin that lets Totem of Undying trigger from anywhere in a player's in
 ```
 mvn clean package
 ```
-The shaded jar will be generated as `target/BatterTotem-1.0.jar`.
+The shaded jar will be generated as `target/BatterTotem-x.x.jar`.
 
 ## Commands & Permissions
 
